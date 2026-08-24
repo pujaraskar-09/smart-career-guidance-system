@@ -1,39 +1,35 @@
 package com.smartcareer.backend.controller;
 
+import java.util.List;
+
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.smartcareer.backend.entity.Career;
+import com.smartcareer.backend.repository.CareerRepository;
+
 @RestController
+@RequestMapping("/api/careers")
+@CrossOrigin(origins = "http://localhost:5173")
 public class CareerController {
 
-    @GetMapping("/api/career/recommendation")
-    public String getCareerRecommendation(@RequestParam String interest) {
+    private final CareerRepository repository;
 
-        if (interest.equalsIgnoreCase("java")) {
-            return "Recommended Career: Java Developer";
-        }
+    public CareerController(CareerRepository repository) {
+        this.repository = repository;
+    }
 
-        if (interest.equalsIgnoreCase("web development")) {
-            return "Recommended Career: Full Stack Developer";
-        }
+    @GetMapping
+    public List<Career> getAllCareers() {
+        return repository.findAll();
+    }
 
-        if (interest.equalsIgnoreCase("data science")) {
-            return "Recommended Career: Data Scientist";
-        }
-
-        if (interest.equalsIgnoreCase("python")) {
-            return "Recommended Career: Python Developer";
-        }
-
-        if (interest.equalsIgnoreCase("networking")) {
-            return "Recommended Career: Network Engineer";
-        }
-
-        if (interest.equalsIgnoreCase("design")) {
-            return "Recommended Career: UI/UX Designer";
-        }
-
-        return "Recommended Career: Explore Software Development and Technology Careers";
+    @PostMapping
+    public Career addCareer(@RequestBody Career career) {
+        return repository.save(career);
     }
 }
