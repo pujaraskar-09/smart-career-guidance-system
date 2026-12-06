@@ -1,0 +1,29 @@
+# =============================================================================
+# SMART CAREER GUIDANCE SYSTEM - LOCAL APPLICATION CONFIGURATION TEMPLATE
+# Copy to application-local.properties or export as environment variables.
+# =============================================================================
+
+# --- Real Email (SMTP) Configuration ---
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=your-email@example.com
+spring.mail.password=your-app-password
+app.mail.from=noreply@smartcareer.org
+
+# --- Real SMS (Twilio) Configuration ---
+app.sms.account-sid=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+app.sms.auth-token=your_twilio_auth_token_here
+app.sms.from-number=+12025550143
+
+# --- Security & OTP Settings ---
+app.otp.expiry-minutes=5
+app.otp.resend-cooldown-seconds=60
+app.otp.max-attempts=5
+app.otp.allow-simulated-provider=false
+app.otp.debug-log-otp=false
+
+# --- AI Provider (Google Gemini) Configuration ---
+# Enter your Google Gemini API key here to enable AI Resume Analysis
+# Get a key from Google AI Studio: https://aistudio.google.com/app/apikey
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-2.5-flash

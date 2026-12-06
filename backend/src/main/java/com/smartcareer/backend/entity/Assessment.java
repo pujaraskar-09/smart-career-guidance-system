@@ -1,5 +1,6 @@
 package com.smartcareer.backend.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -14,15 +15,18 @@ public class Assessment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private Long studentId;
 
-    private String workInterest;
+    private Integer technicalScore;
 
-    private String problemSolving;
+    private Integer interestScore;
 
-    private String programmingInterest;
+    private Integer problemSolvingScore;
 
-    private String workPreference;
+    private Integer communicationScore;
+
+    private Integer overallScore;
 
     public Assessment() {
     }
@@ -39,35 +43,43 @@ public class Assessment {
         this.studentId = studentId;
     }
 
-    public String getWorkInterest() {
-        return workInterest;
+    public Integer getTechnicalScore() {
+        return technicalScore != null ? technicalScore : 0;
     }
 
-    public void setWorkInterest(String workInterest) {
-        this.workInterest = workInterest;
+    public void setTechnicalScore(Integer technicalScore) {
+        this.technicalScore = technicalScore;
     }
 
-    public String getProblemSolving() {
-        return problemSolving;
+    public Integer getInterestScore() {
+        return interestScore != null ? interestScore : 0;
     }
 
-    public void setProblemSolving(String problemSolving) {
-        this.problemSolving = problemSolving;
+    public void setInterestScore(Integer interestScore) {
+        this.interestScore = interestScore;
     }
 
-    public String getProgrammingInterest() {
-        return programmingInterest;
+    public Integer getProblemSolvingScore() {
+        return problemSolvingScore != null ? problemSolvingScore : 0;
     }
 
-    public void setProgrammingInterest(String programmingInterest) {
-        this.programmingInterest = programmingInterest;
+    public void setProblemSolvingScore(Integer problemSolvingScore) {
+        this.problemSolvingScore = problemSolvingScore;
     }
 
-    public String getWorkPreference() {
-        return workPreference;
+    public Integer getCommunicationScore() {
+        return communicationScore != null ? communicationScore : 0;
     }
 
-    public void setWorkPreference(String workPreference) {
-        this.workPreference = workPreference;
+    public void setCommunicationScore(Integer communicationScore) {
+        this.communicationScore = communicationScore;
+    }
+
+    public Integer getOverallScore() {
+        return overallScore != null ? overallScore : 0;
+    }
+
+    public void setOverallScore(Integer overallScore) {
+        this.overallScore = overallScore;
     }
 }
