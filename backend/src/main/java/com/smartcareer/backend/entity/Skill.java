@@ -16,6 +16,7 @@ public class Skill {
 
     private String name;
     private String category;
+    private String skillType; // SKILL, FRAMEWORK, TOOL, PLATFORM, DEPLOYMENT, DATABASE, CLOUD
 
     public Skill() {
     }
@@ -23,10 +24,21 @@ public class Skill {
     public Skill(String name, String category) {
         this.name = name;
         this.category = category;
+        this.skillType = "SKILL";
+    }
+
+    public Skill(String name, String category, String skillType) {
+        this.name = name;
+        this.category = category;
+        this.skillType = skillType;
     }
 
     public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getName() {
@@ -43,5 +55,13 @@ public class Skill {
 
     public void setCategory(String category) {
         this.category = category;
+    }
+
+    public String getSkillType() {
+        return skillType;
+    }
+
+    public void setSkillType(String skillType) {
+        this.skillType = skillType;
     }
 }

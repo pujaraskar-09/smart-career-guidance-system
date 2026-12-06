@@ -25,8 +25,16 @@ public class CareerSkill {
     private Skill skill;
 
     private String requiredLevel;
+    private String importance;
 
     public CareerSkill() {
+    }
+
+    public CareerSkill(Career career, Skill skill, String requiredLevel, String importance) {
+        this.career = career;
+        this.skill = skill;
+        this.requiredLevel = requiredLevel;
+        this.importance = importance != null ? importance : "HIGH";
     }
 
     public Long getId() {
@@ -55,5 +63,13 @@ public class CareerSkill {
 
     public void setRequiredLevel(String requiredLevel) {
         this.requiredLevel = requiredLevel;
+    }
+
+    public String getImportance() {
+        return importance != null ? importance : "HIGH";
+    }
+
+    public void setImportance(String importance) {
+        this.importance = importance;
     }
 }

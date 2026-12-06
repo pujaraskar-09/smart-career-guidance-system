@@ -14,7 +14,6 @@ import com.smartcareer.backend.repository.SkillRepository;
 
 @RestController
 @RequestMapping("/api/skills")
-@CrossOrigin(origins = "http://localhost:5173")
 public class SkillController {
 
     private final SkillRepository repository;

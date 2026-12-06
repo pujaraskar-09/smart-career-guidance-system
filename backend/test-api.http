@@ -1,0 +1,22 @@
+### Student Registration
+
+POST http://localhost:8081/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Test Student",
+    "email": "teststudent@gmail.com",
+    "phone": "",
+    "password": "Test@1234",
+    "confirmPassword": "Test@1234"
+}
+
+### Login
+
+POST http://localhost:8081/api/auth/login
+Content-Type: application/json
+
+{
+    "identifier": "teststudent@gmail.com",
+    "password": "Test@1234"
+}

@@ -1,0 +1,25 @@
+# Environment variables & local secrets
+.env
+.env.*
+!.env.example
+*.properties.local
+application-local.properties
+**/application-local.properties
+backend/application-local.properties
+backend/src/main/resources/application-local.properties
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Logs and temp
+*.log
+scratch/
+uploads/
+backend/uploads/
+node_modules/
+backend/target/
+
+# Deployment safety
+backend/src/main/resources/application.properties
+backend/startup-error.txt
+backend/backend-error.txt

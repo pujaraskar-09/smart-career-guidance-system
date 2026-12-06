@@ -1,0 +1,1187 @@
+/* =========================================================================
+   SMART CAREER GUIDANCE — EXACT REFERENCE UI IMPLEMENTATION
+   Source of Truth: media_1788872852367.jpg
+   ========================================================================= */
+
+:root {
+  --primary-pink: #db2777;
+  --accent-magenta: #be185d;
+  --deep-magenta: #9d174d;
+  --soft-pink: #fdf2f8;
+  --pink-border: #fce7f3;
+  --lavender: #f5f3ff;
+  --lavender-border: #ede9fe;
+  --purple: #7c3aed;
+  --navy: #0f172a;
+  --navy-muted: #64748b;
+  --input-border: #e2e8f0;
+  --input-bg: #f8fafc;
+  --font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --auth-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Viewport Root Container (100% x 100vh / 100dvh, Zero margins, Zero phone frames) */
+.auth-viewport-root {
+  width: 100%;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fdf4f8 0%, #f6eff9 45%, #eee6fa 80%, #fdf4f8 100%);
+  font-family: var(--font-family);
+  color: var(--navy);
+  box-sizing: border-box;
+}
+
+/* =========================================================================
+   STAGE 1 & STAGE 2: HORIZONTAL SLIDE TRANSITION
+   ========================================================================= */
+
+.stage-panel {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100%;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  box-sizing: border-box;
+  transition: transform 700ms var(--auth-ease), opacity 500ms ease;
+  will-change: transform, opacity;
+}
+
+.stage-active {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 5;
+}
+
+.stage-left-exit {
+  transform: translateX(-100%);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.stage-right-waiting {
+  transform: translateX(100%);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* =========================================================================
+   SCREEN 1: FULL-SCREEN WELCOME PAGE (RESPONSIVE LANDING)
+   ========================================================================= */
+
+.stage-welcome-screen {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fdf4f8 0%, #f6eff9 45%, #eee6fa 80%, #fdf4f8 100%);
+}
+
+.welcome-landing-viewport {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+  background: transparent;
+}
+
+/* Screen 1 Top Header */
+.welcome-landing-header {
+  flex: 0 0 auto;
+  width: 100%;
+  padding: clamp(20px, 3.2vh, 38px) clamp(24px, 4vw, 64px) 0 clamp(24px, 4vw, 64px);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  z-index: 10;
+}
+
+/* Screen 1 Hero Container */
+.welcome-hero-container {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 clamp(28px, 4.5vw, 80px) clamp(16px, 2vh, 32px) clamp(28px, 4.5vw, 80px);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  position: relative;
+  z-index: 5;
+}
+
+/* Screen 1 Hero Left: Heading, Tagline, Button */
+.welcome-hero-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 5;
+}
+
+.welcome-heading-title {
+  font-size: clamp(36px, 4vw, 58px);
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.12;
+  margin: 0 0 clamp(14px, 2vh, 22px) 0;
+  letter-spacing: -0.025em;
+}
+
+.welcome-heading-title .highlight-pink {
+  color: var(--primary-pink);
+}
+
+.welcome-tagline {
+  font-size: clamp(16px, 1.3vw, 21px);
+  font-weight: 600;
+  color: var(--navy-muted);
+  margin: 0 0 clamp(28px, 3.8vh, 40px) 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tag-dot {
+  color: var(--primary-pink);
+  font-weight: 900;
+  font-size: 1.1em;
+}
+
+/* Screen 1 CTA Pill Button */
+.welcome-interactive-get-started-btn {
+  border: none;
+  outline: none;
+  background: linear-gradient(135deg, #db2777 0%, #be185d 50%, #9d174d 100%);
+  color: #ffffff;
+  font-family: var(--font-family);
+  font-size: clamp(16px, 1.15vw, 19px);
+  font-weight: 700;
+  border-radius: 9999px;
+  min-height: 56px;
+  height: 58px;
+  padding: 0 clamp(34px, 2.8vw, 48px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: 0 12px 28px -4px rgba(219, 39, 119, 0.45);
+  transition: all 0.25s var(--auth-ease);
+  user-select: none;
+  text-decoration: none;
+  position: relative;
+}
+
+.welcome-interactive-get-started-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -4px rgba(219, 39, 119, 0.6);
+}
+
+.welcome-interactive-get-started-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 6px 16px -2px rgba(219, 39, 119, 0.4);
+}
+
+/* Screen 1 Hero Right: Illustration */
+.welcome-hero-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  position: relative;
+}
+
+.welcome-hero-illustration {
+  max-height: clamp(380px, 78vh, 680px);
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 1) 72%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 1) 72%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Primary Pill Button ("Get Started →", "Create Account", "Login") */
+.auth-primary-pill-btn {
+  border: none;
+  outline: none;
+  background: linear-gradient(135deg, #db2777 0%, #be185d 50%, #9d174d 100%);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 14px;
+  min-height: 56px;
+  height: 58px;
+  padding: 0 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -4px rgba(219, 39, 119, 0.4);
+  transition: all 0.25s var(--auth-ease);
+  user-select: none;
+}
+
+.auth-primary-pill-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -4px rgba(219, 39, 119, 0.5);
+}
+
+.auth-primary-pill-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 5px 14px -2px rgba(219, 39, 119, 0.35);
+}
+
+.btn-arrow-icon {
+  font-size: 18px;
+  transition: transform 0.2s ease;
+}
+
+.auth-primary-pill-btn:hover .btn-arrow-icon,
+.welcome-interactive-get-started-btn:hover .btn-arrow-icon {
+  transform: translateX(4px);
+}
+
+/* =========================================================================
+/* =========================================================================
+   UNIFIED FULL-SCREEN AUTHENTICATION SHELL (50% / 50%)
+   ========================================================================= */
+
+.auth-shell,
+.stage-auth-screen {
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  height: 100dvh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* LEFT 50%: Persistent Career Illustration & Background Artwork — ZERO GAPS */
+.auth-image-panel,
+.auth-desktop-hero-pane {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  position: relative !important;
+  flex: none !important;
+}
+
+.auth-image-panel img,
+.desktop-hero-img-fill,
+.auth-hero-img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: left center !important;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* RIGHT 50%: Authentication Forms Track */
+.auth-content-panel,
+.auth-desktop-form-pane {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: clamp(24px, 4vw, 64px) !important;
+  background: #ffffff !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  position: relative !important;
+  flex: none !important;
+}
+
+.auth-content-inner {
+  width: min(100%, 460px) !important;
+  margin: 0 auto !important;
+}
+
+/* Form Panel Slide Track */
+.auth-subscreen-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+/* Individual Auth Screen Card */
+.auth-screen-card {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  transform: translateY(-50%) translateX(0);
+  width: min(100% - 32px, 460px);
+  max-width: 460px;
+  padding: clamp(20px, 2.5vh, 32px) clamp(16px, 2vw, 32px);
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  box-sizing: border-box;
+  transition: transform 550ms var(--auth-ease), opacity 450ms ease;
+  will-change: transform, opacity;
+}
+
+.card-active {
+  transform: translateY(-50%) translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 5;
+}
+
+.card-exit-left {
+  transform: translateY(-50%) translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card-waiting-right {
+  transform: translateY(-50%) translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Top Bar inside Form Card */
+.auth-card-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.auth-back-icon-btn {
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  margin-left: -6px;
+}
+
+.auth-back-icon-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  transform: translateX(-2px);
+}
+
+.auth-card-logo-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  margin-right: 24px; /* balance the back button */
+}
+
+/* Brand Logo Styling */
+.auth-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  user-select: none;
+}
+
+.auth-logo-icon {
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(219, 39, 119, 0.22));
+}
+
+.auth-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.3px;
+}
+
+.brand-subtitle {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.3px;
+}
+
+/* =========================================================================
+   ACCOUNT SELECTION SCREEN (SCREEN 2)
+   ========================================================================= */
+
+.account-sel-top-bar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 10;
+}
+
+.account-sel-header {
+  text-align: center;
+  margin-top: 4px;
+  margin-bottom: clamp(20px, 2.8vh, 32px);
+}
+
+.account-sel-title {
+  font-size: clamp(30px, 2.4vw, 40px);
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 6px 0;
+  letter-spacing: -0.5px;
+}
+
+.account-sel-dash {
+  width: 40px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--primary-pink);
+  margin: 8px auto 14px auto;
+}
+
+.account-sel-subtitle {
+  font-size: clamp(14px, 1.05vw, 16px);
+  font-weight: 500;
+  color: var(--navy-muted);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.account-cards-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vh, 18px);
+  width: 100%;
+}
+
+.account-action-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(16px, 2.2vh, 22px) clamp(18px, 1.8vw, 24px);
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.25s var(--auth-ease);
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.card-pink-variant {
+  background: #fdf2f8;
+  border-color: #fce7f3;
+}
+
+.card-pink-variant:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -4px rgba(219, 39, 119, 0.18);
+  border-color: #fbcfe8;
+}
+
+.card-purple-variant {
+  background: #f5f3ff;
+  border-color: #ede9fe;
+}
+
+.card-purple-variant:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -4px rgba(124, 58, 237, 0.18);
+  border-color: #ddd6fe;
+}
+
+.account-action-card:active {
+  transform: translateY(1px);
+}
+
+.card-left-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.card-icon-badge {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.card-icon-badge.pink {
+  color: var(--primary-pink);
+}
+
+.card-icon-badge.purple {
+  color: var(--purple);
+}
+
+/* Background waves on auth right panel */
+.auth-waves-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 130px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.auth-waves-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.card-text-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title-text {
+  font-size: clamp(16px, 1.15vw, 18px);
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+
+.card-sub-text {
+  font-size: clamp(13px, 0.92vw, 14.5px);
+  color: var(--navy-muted);
+  font-weight: 500;
+}
+
+/* Arrow circle buttons matching reference */
+.card-arrow-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.card-arrow-circle.pink {
+  background: var(--primary-pink);
+}
+
+.card-arrow-circle.purple {
+  background: var(--purple);
+}
+
+.account-action-card:hover .card-arrow-circle {
+  transform: translateX(3px);
+}
+
+/* =========================================================================
+   CREATE ACCOUNT & LOGIN FORMS (SCREENS 3A & 3B)
+   ========================================================================= */
+
+.form-screen-header {
+  text-align: center;
+  margin-top: 8px;
+  margin-bottom: 20px;
+}
+
+.form-screen-title {
+  font-size: clamp(32px, 2.6vw, 38px);
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0;
+  letter-spacing: -0.4px;
+  display: inline-block;
+  position: relative;
+}
+
+.form-screen-dash {
+  width: 36px;
+  height: 3.5px;
+  border-radius: 9999px;
+  background: var(--primary-pink);
+  margin: 6px auto 10px auto;
+}
+
+.form-screen-subtitle {
+  font-size: clamp(14px, 1.1vw, 16px);
+  color: var(--navy-muted);
+  margin: 0;
+}
+
+.auth-form-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Input Field with Outline Icon */
+.auth-input-card {
+  position: relative;
+  width: 100%;
+  min-height: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  background: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: 14px;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.auth-input-card:focus-within {
+  background: #ffffff;
+  border-color: var(--primary-pink);
+  box-shadow: 0 0 0 3.5px rgba(219, 39, 119, 0.12);
+}
+
+.input-leading-icon {
+  position: absolute;
+  left: 16px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.auth-input-card:focus-within .input-leading-icon {
+  color: var(--primary-pink);
+}
+
+.auth-native-input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0 44px 0 48px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.auth-native-input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.input-trailing-action {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  color: #94a3b8;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.input-trailing-action:hover {
+  color: var(--navy);
+}
+
+/* Remember Me & Forgot Password Row */
+.auth-login-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -2px 0 4px 0;
+  font-size: 13px;
+}
+
+.remember-me-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  user-select: none;
+  color: #334155;
+  font-weight: 500;
+}
+
+.custom-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 5px;
+  outline: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.custom-checkbox:checked {
+  background: var(--primary-pink);
+  border-color: var(--primary-pink);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3E%3C/svg%3E");
+  background-size: 13px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.forgot-pwd-link {
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary-pink);
+  padding: 0;
+  transition: opacity 0.2s ease;
+}
+
+.forgot-pwd-link:hover {
+  text-decoration: underline;
+  opacity: 0.9;
+}
+
+/* OR Divider */
+.auth-or-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin: 4px 0;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.auth-or-divider::before,
+.auth-or-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+/* Social Buttons */
+.auth-social-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+}
+
+.auth-social-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1.5px solid var(--input-border);
+  border-radius: 14px;
+  padding: 11px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+  transition: all 0.2s ease;
+}
+
+.auth-social-btn:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+}
+
+.auth-social-btn:active {
+  transform: translateY(1px);
+}
+
+/* Footer Link */
+.auth-screen-footer {
+  text-align: center;
+  margin-top: 12px;
+  margin-bottom: 4px;
+  font-size: 13.5px;
+  color: var(--navy-muted);
+  font-weight: 500;
+}
+
+.auth-inline-link {
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--primary-pink);
+  text-decoration: none;
+  padding: 0;
+  margin-left: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.auth-inline-link:hover {
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
+/* Alerts */
+.auth-form-alert {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  animation: fadeInDown 0.25s ease;
+}
+
+.alert-error {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #be123c;
+}
+
+.alert-success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+
+/* Tablet (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .welcome-landing-header {
+    padding: 20px 32px 0 32px;
+  }
+
+  .welcome-hero-container {
+    padding: 0 32px 20px 32px;
+    gap: 24px;
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+
+  .welcome-heading-title {
+    font-size: clamp(28px, 3.4vw, 38px);
+  }
+
+  .welcome-hero-illustration {
+    max-height: 52vh;
+  }
+
+  .stage-auth-screen {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .auth-desktop-hero-pane {
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+  }
+
+  .auth-desktop-form-pane {
+    width: 100% !important;
+    height: 100% !important;
+    padding: clamp(20px, 3vw, 40px) !important;
+  }
+
+  .auth-screen-card {
+    width: min(100%, 460px);
+    max-width: 460px;
+    padding: 16px 0;
+  }
+}
+
+/* Mobile (<= 768px): Single-Column Stacked Layouts with Zero Horizontal Overflow */
+@media (max-width: 768px) {
+  /* Screen 1: Mobile Landing Page */
+  .welcome-landing-header {
+    padding: 16px 20px 8px 20px;
+    justify-content: center;
+  }
+
+  .welcome-hero-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(100% - 65px);
+    padding: 8px 20px 20px 20px;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .welcome-hero-right {
+    order: 1;
+    flex: 1 1 auto;
+    max-height: 34vh;
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .welcome-hero-illustration {
+    max-height: clamp(180px, 32vh, 280px);
+    max-width: 88%;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .welcome-hero-left {
+    order: 2;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    margin-top: auto;
+  }
+
+  .welcome-heading-title {
+    font-size: clamp(24px, 6.8vw, 32px);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .welcome-title-br {
+    display: none;
+  }
+
+  .welcome-tagline {
+    font-size: clamp(14px, 3.8vw, 16px);
+    margin-bottom: 18px;
+    justify-content: center;
+  }
+
+  .welcome-interactive-get-started-btn {
+    width: 100%;
+    max-width: 340px;
+    padding: 14px 24px;
+    font-size: 16px;
+    justify-content: center;
+  }
+
+  /* Screen 2: Mobile Split -> Stacked Layout */
+  .auth-shell,
+  .stage-auth-screen,
+  .admin-login-page {
+    display: grid !important;
+    grid-template-columns: 100% !important;
+    grid-template-rows: auto auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    background: #ffffff !important;
+  }
+
+  .auth-desktop-hero-pane {
+    width: 100% !important;
+    height: clamp(240px, 38vh, 360px) !important;
+    min-height: 240px !important;
+    max-height: 360px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    display: block !important;
+  }
+
+  .desktop-hero-img-fill,
+  .auth-hero-img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  .auth-desktop-form-pane {
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: clamp(28px, 6vw, 40px) clamp(20px, 5vw, 32px) clamp(36px, 8vw, 48px) !important;
+    margin: 0 !important;
+    overflow-y: visible !important;
+    background: #ffffff !important;
+    box-sizing: border-box !important;
+  }
+
+  .auth-subscreen-track {
+    position: relative;
+    width: 100%;
+    min-height: 420px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .auth-screen-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 440px;
+    padding: 4px 0 16px 0;
+    box-sizing: border-box;
+  }
+
+  .card-active {
+    transform: translateY(0) translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 5;
+  }
+
+  .card-exit-left {
+    transform: translateY(0) translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .card-waiting-right {
+    transform: translateY(0) translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+}
+
+/* Administrator link at bottom of Account Selection */
+.account-sel-admin-link-wrap {
+  margin-top: clamp(20px, 3vh, 32px);
+  text-align: center;
+  display: flex;
+  justify-content: center;
+}
+
+.account-sel-admin-link {
+  background: transparent;
+  border: none;
+  color: var(--navy-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.account-sel-admin-link span {
+  color: var(--purple);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.account-sel-admin-link:hover {
+  background: rgba(139, 92, 246, 0.08);
+  color: var(--navy);
+}
+
+.account-sel-admin-link:hover span {
+  color: var(--primary-pink);
+}
